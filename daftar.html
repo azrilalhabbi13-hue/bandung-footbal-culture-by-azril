@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daftar - Bandung Football Culture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="daftar.html">Join Member</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>Formulir Pendaftaran Membership</h2>
+
+        <div id="notif-waktu" style="padding:15px; background:#0047AB; color:white; border-radius:5px; text-align: center; margin-bottom: 25px; max-width: 400px;">
+            <h3 id="pesan" style="margin: 0; font-size: 1em;"></h3>
+            <h2 id="jam-digital" style="margin: 10px 0; font-family: monospace; font-size: 1.8em;">00:00:00</h2>
+        </div>
+        <form style="display: flex; flex-direction: column; max-width: 400px;">
+            <label>Nama Lengkap:</label>
+            <input type="text" name="nama" style="margin-bottom: 10px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+            
+            <label>Nomor NIM/KTP:</label>
+            <input type="text" name="id" style="margin-bottom: 10px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+            
+            <label>Wilayah:</label>
+            <select style="margin-bottom: 15px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <option>Bandung Kota</option>
+                <option>Kab. Bandung</option>
+                <option>Luar Kota</option>
+            </select>
+            
+            <button type="submit" style="padding: 10px; background: #0047AB; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Kirim Data</button>
+        </form>
+    </div>
+
+    <footer style="margin-top: 50px;"><p>CopyRight &copy; 2026 [AZRIL AL HABBI] - [251011700302] - [SIFP005]</p></footer>
+
+    <script>
+        function updateWaktu() {
+            var sekarang = new Date();
+            var jam = sekarang.getHours();
+            var menit = sekarang.getMinutes();
+            var detik = sekarang.getSeconds();
+
+            // Logika Ucapan Salam
+            var teks = jam < 12 ? "Wilujeng Enjing!" : (jam < 18 ? "Wilujeng Sonten!" : "Wilujeng Wengi!");
+            document.getElementById("pesan").innerHTML = teks + " Silahkan daftar di sini.";
+
+            // Format Jam 2 digit
+            var formatJam = 
+                (jam < 10 ? "0" + jam : jam) + ":" + 
+                (menit < 10 ? "0" + menit : menit) + ":" + 
+                (detik < 10 ? "0" + detik : detik);
+            
+            document.getElementById("jam-digital").innerHTML = formatJam;
+        }
+
+        setInterval(updateWaktu, 1000);
+        updateWaktu();
+    </script>
+</body>
+</html>

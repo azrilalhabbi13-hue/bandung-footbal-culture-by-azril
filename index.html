@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home - Bandung Football Culture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="daftar.html">Join Member</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+    <header class="banner"><h1>BANDUNG FOOTBALL CULTURE</h1></header>
+    
+    <div class="container">
+        <h2>Wilujeng Sumping</h2>
+        <p>Halaman ini didedikasikan untuk budaya sepak bola di Bandung.</p>
+        
+        <div id="notif-waktu" style="padding:15px; background:#0047AB; color:white; border-radius:5px; text-align: center;">
+            <h3 id="pesan"></h3>
+            <h2 id="jam-digital" style="margin: 10px 0; font-family: monospace; font-size: 2em;">00:00:00</h2>
+        </div>
+    </div>
+
+    <footer><p>CopyRight &copy; 2026 [AZRIL AL HABBI] - [251011700302] - [SIFP005]</p></footer>
+
+    <script>
+        function updateWaktu() {
+            var sekarang = new Date();
+            var jam = sekarang.getHours();
+            var menit = sekarang.getMinutes();
+            var detik = sekarang.getSeconds();
+
+            // 1. Logika Ucapan Salam
+            var teks = jam < 12 ? "Wilujeng Enjing!" : (jam < 18 ? "Wilujeng Sonten!" : "Wilujeng Wengi!");
+            document.getElementById("pesan").innerHTML = teks + " Selamat mengeksplorasi.";
+
+            // 2. Format Jam agar selalu 2 digit (contoh: 09:05:01)
+            var formatJam = 
+                (jam < 10 ? "0" + jam : jam) + ":" + 
+                (menit < 10 ? "0" + menit : menit) + ":" + 
+                (detik < 10 ? "0" + detik : detik);
+            
+            // 3. Tampilkan ke elemen jam-digital
+            document.getElementById("jam-digital").innerHTML = formatJam;
+        }
+
+        // Jalankan fungsi setiap 1 detik (1000 milidetik)
+        setInterval(updateWaktu, 1000);
+        
+        // Panggil sekali saat awal load agar tidak menunggu 1 detik pertama
+        updateWaktu();
+    </script>
+</body>
+</html>

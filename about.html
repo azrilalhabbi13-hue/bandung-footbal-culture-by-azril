@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About - Bandung Football Culture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="daftar.html">Daftar</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>Tentang Kami</h2>
+
+        <div id="notif-waktu" style="padding:15px; background:#0047AB; color:white; border-radius:5px; text-align: center; margin-bottom: 25px;">
+            <h3 id="pesan" style="margin: 0; font-size: 1.1em;"></h3>
+            <h2 id="jam-digital" style="margin: 10px 0; font-family: monospace; font-size: 1.8em;">00:00:00</h2>
+        </div>
+        <div style="background-color: #f4f4f4; padding: 20px; border-radius: 8px; line-height: 1.6;">
+            <p><strong>Bandung Football Culture</strong> adalah sebuah proyek website yang didedikasikan sebagai tugas mata kuliah <strong>Pemrograman Web 1</strong>.</p>
+            <p>Website ini bertujuan untuk mendokumentasikan budaya, sejarah, dan fanatisme suporter sepak bola di Kota Bandung, khususnya kecintaan terhadap klub Persib Bandung.</p>
+            
+            <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+            
+            <h3>Informasi Mahasiswa:</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><strong>Nama:</strong> AZRIL AL HABBI</li>
+                <li><strong>NIM:</strong> 251011700302</li>
+                <li><strong>Kelas:</strong> SIFP005</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer><p>CopyRight &copy; 2026 [AZRIL AL HABBI] - [251011700302] - [SIFP005]</p></footer>
+
+    <script>
+        function updateWaktu() {
+            var sekarang = new Date();
+            var jam = sekarang.getHours();
+            var menit = sekarang.getMinutes();
+            var detik = sekarang.getSeconds();
+
+            // Logika Ucapan Salam
+            var teks = jam < 12 ? "Wilujeng Enjing!" : (jam < 18 ? "Wilujeng Sonten!" : "Wilujeng Wengi!");
+            document.getElementById("pesan").innerHTML = teks + " Salam Olahraga.";
+
+            // Format Jam agar selalu 2 digit
+            var formatJam = 
+                (jam < 10 ? "0" + jam : jam) + ":" + 
+                (menit < 10 ? "0" + menit : menit) + ":" + 
+                (detik < 10 ? "0" + detik : detik);
+            
+            document

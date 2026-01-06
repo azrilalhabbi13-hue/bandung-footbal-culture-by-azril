@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gallery - Bandung Football Culture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="daftar.html">Join Member</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <h2>Gallery Maung Bandung</h2>
+
+        <div id="notif-waktu" style="padding:15px; background:#0047AB; color:white; border-radius:5px; text-align: center; margin-bottom: 25px;">
+            <h3 id="pesan" style="margin: 0; font-size: 1.1em;"></h3>
+            <h2 id="jam-digital" style="margin: 10px 0; font-family: monospace; font-size: 1.8em;">00:00:00</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 20px;">
+            <div style="text-align: center;">
+                <img src="GBLA3.JPEG" style="width: 100%; height: auto; border-radius: 8px; object-fit: cover;">
+                <p><strong></strong></p>
+            </div>
+             <div style="text-align: center;">
+                <img src="GBLA.JPEG" style="width: 100%; height: auto; border-radius: 8px; object-fit: cover;">
+                <p><strong></strong></p>
+            </div>
+            <div style="text-align: center;">
+                <img src="GBLA2.JPEG" style="width: 100%; height: auto; border-radius: 8px; object-fit: cover;">
+                <p><strong></strong></p>
+            </div>
+        </div>
+
+        <div style="background-color: #f9f9f9; padding: 20px; border-left: 5px solid #0000FF; line-height: 1.6; margin-bottom: 40px;">
+            <p style="margin: 0; font-style: italic; color: #333;">
+                "Gemuruh ribuan Bobotoh memenuhi seisi Stadion Gelora Bandung Lautan Api (GBLA), menciptakan atmosfer yang luar biasa bagi siapa pun yang hadir. Stadion megah kebanggaan warga Bandung ini tidak hanya menjadi saksi perjuangan Maung Bandung di lapangan hijau, tetapi juga menjadi rumah bagi semangat pantang menyerah dan loyalitas tanpa batas. Suasana biru yang membara dan nyanyian dukungan yang tak henti-henti menjadikan setiap pertandingan di GBLA sebagai pengalaman yang magis."
+            </p>
+        </div>
+
+        <hr style="border: 0; border-top: 2px solid #eee; margin: 40px 0;">
+        
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 20px; margin-bottom: 50px;">
+            <h2 style="color: #0000FF;">Sejarah Kejayaan: Persib Juara Back-to-Back</h2>
+            
+            <img src="JUARA.JPEG" alt="Persib Juara" style="width: 100%; max-width: 800px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <img src="JUARA2.JPEG" alt="Persib Juara" style="width: 100%; max-width: 800px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            
+            <div style="text-align: justify; line-height: 1.8; color: #444; max-width: 800px;">
+                <p>
+                    Persib Bandung mencatatkan tinta emas dalam sejarah sepak bola Indonesia dengan keberhasilan meraih gelar juara secara beruntun atau <strong>Back-to-Back (B2B)</strong>. Momen ini dimulai dari keberhasilan menjuarai kompetisi kasta tertinggi yang penuh dengan drama dan perjuangan keras di lapangan.
+                </p>
+                <p>
+                    Dominasi Maung Bandung di era ini membuktikan kualitas mentalitas juara yang dimiliki oleh para pemain dan tangan dingin pelatih. Dukungan tanpa henti dari Bobotoh yang membirukan setiap stadion menjadi pemain ke-12 yang membakar semangat tim. Kemenangan ini bukan sekadar piala, melainkan simbol kejayaan dan kebanggaan bagi seluruh masyarakat Jawa Barat yang merindukan kejayaan sang Pangeran Biru di kancah nasional.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>CopyRight &copy; 2026 [AZRIL AL HABBI] - [251011700302] - [SIFP005]</p></footer>
+
+    <script>
+        function updateWaktu() {
+            var sekarang = new Date();
+            var jam = sekarang.getHours();
+            var menit = sekarang.getMinutes();
+            var detik = sekarang.getSeconds();
+
+            // 1. Logika Ucapan Salam
+            var teks = jam < 12 ? "Wilujeng Enjing!" : (jam < 18 ? "Wilujeng Sonten!" : "Wilujeng Wengi!");
+            document.getElementById("pesan").innerHTML = teks + " Wilujeng ningal gallery.";
+
+            // 2. Format Jam agar selalu 2 digit
+            var formatJam = 
+                (jam < 10 ? "0" + jam : jam) + ":" + 
+                (menit < 10 ? "0" + menit : menit) + ":" + 
+                (detik < 10 ? "0" + detik : detik);
+            
+            // 3. Tampilkan ke elemen jam-digital
+            document.getElementById("jam-digital").innerHTML = formatJam;
+        }
+
+        setInterval(updateWaktu, 1000);
+        updateWaktu();
+    </script>
+</body>
+</html>
